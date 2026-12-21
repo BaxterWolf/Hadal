@@ -1017,8 +1017,8 @@ static int handle(SOCKET c, const std::string& peer, Handoff& ho) {
     }
     else if (r.path.rfind("/app/", 0) == 0 && uintArg(r.path.substr(5), 49, u)) { isSession = true; req = "app " + std::to_string(u); }
     else if (r.path.rfind("/audio/out/", 0) == 0) {
-        std::string id = r.path.substr(11);
-        if (!id.empty() && id.size() <= 100 && id.find_first_not_of("0123456789abcdefABCDEF{}.-") == std::string::npos) { isSession = true; req = "audio_out " + id; }
+        std::string id;
+        if (urlDecode(r.path.substr(11), id) && !id.empty() && id.size() <= 100 && id.find_first_not_of("0123456789abcdefABCDEF{}.-") == std::string::npos) { isSession = true; req = "audio_out " + id; }
     }
     else if (r.path.rfind("/audio/app/", 0) == 0) {
         auto p = parts(11);

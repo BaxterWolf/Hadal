@@ -178,7 +178,7 @@ Hadal is built on the idea that a remote control for your PC should be boring to
 
 <br>
 
-Tailscale lets every device talk to every other one by default. In the [access controls](https://login.tailscale.com/admin/acls), replace the `grants` block (or `acls` on older tailnets) with this, using the IPs from `tailscale status`:
+Tailscale lets every device talk to every other one by default. In the [access controls](https://login.tailscale.com/admin/acls), remove the default rule that allows everything (in `grants`, or in `acls` on older tailnets) and add this, using the IPs from `tailscale status`:
 
 ```jsonc
 "hosts": {
@@ -186,12 +186,13 @@ Tailscale lets every device talk to every other one by default. In the [access c
   "phone": "100.a.b.c", // your phone
 },
 "grants": [
-  { "src": ["phone"], "dst": ["pc"],    "ip": ["*"] },
-  { "src": ["pc"],    "dst": ["phone"], "ip": ["*"] },
+  { "src": ["phone"], "dst": ["pc"], "ip": ["tcp:47810"] },
 ],
 ```
 
-Rules are allow-lists, so any device not named here can't reach either machine.
+Only the phone can reach the PC, and only on Hadal's port. Replies are allowed automatically.
+
+This applies to your whole tailnet, so add a grant for anything else that still needs to connect, like `{ "src": ["laptop"], "dst": ["nas"], "ip": ["*"] }`.
 
 </details>
 
